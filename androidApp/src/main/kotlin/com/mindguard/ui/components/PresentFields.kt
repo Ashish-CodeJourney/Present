@@ -6,13 +6,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import com.mindguard.ui.theme.PresentPalette
 
-private val FieldBorder = Color(0xFFEDE3D8)
+private val FieldBorder = PresentPalette.Hair
 
 @Composable
 fun presentTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
-    focusedContainerColor = PresentPalette.CardLight,
-    unfocusedContainerColor = PresentPalette.CardLight,
-    disabledContainerColor = PresentPalette.CardLight,
+    focusedContainerColor = PresentPalette.Canvas,
+    unfocusedContainerColor = PresentPalette.Canvas,
+    disabledContainerColor = PresentPalette.Canvas,
     focusedBorderColor = PresentPalette.Sunrise,
     unfocusedBorderColor = FieldBorder,
     disabledBorderColor = FieldBorder,

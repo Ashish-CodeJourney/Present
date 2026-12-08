@@ -59,7 +59,7 @@ private fun formatPauseTime(pauseUntilMs: Long): String {
 
 private enum class GuardStatus(val label: String, val dot: Color) {
     Active("Protected", PresentPalette.Mint),
-    Paused("Paused", PresentPalette.Sunrise),
+    Paused("Paused", PresentPalette.Text3),
     Off("Protection off", PresentPalette.Coral)
 }
 
@@ -140,7 +140,7 @@ fun HomeScreen(
 
         Staggered(index = 3) {
             PresentCard {
-                SectionLabel("Today's quest", color = PresentPalette.Sunrise)
+                SectionLabel("Today's quest", color = PresentPalette.Text2)
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     EmojiBadge(emoji = quest.emoji, size = 52.dp)
@@ -295,7 +295,7 @@ private fun EntryCard(
 private fun IntentCard(summary: String?, onEditIntent: () -> Unit) {
     PresentCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            SectionLabel("🎯 Your intent", color = PresentPalette.Sunrise, modifier = Modifier.weight(1f))
+            SectionLabel("🎯 Your intent", color = PresentPalette.Text2, modifier = Modifier.weight(1f))
             if (summary != null) {
                 OutlinePillButton(
                     text = "Edit",

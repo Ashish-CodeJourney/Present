@@ -140,10 +140,10 @@ fun WelcomeStep(onStart: () -> Unit) {
 }
 
 private val REEL_COLORS = listOf(
-    listOf(Color(0xFFFF5C7A), Color(0xFFFF8A3D)),
-    listOf(Color(0xFF6A5AE0), Color(0xFF3DDC97)),
-    listOf(Color(0xFFFFB463), Color(0xFFFF5C7A)),
-    listOf(Color(0xFF302B63), Color(0xFF6A5AE0))
+    listOf(PresentPalette.Red, PresentPalette.Sand2),
+    listOf(PresentPalette.Ink, PresentPalette.Text2),
+    listOf(PresentPalette.Sand2, PresentPalette.Green),
+    listOf(PresentPalette.Text2, PresentPalette.Red)
 )
 private val REEL_EMOJI = listOf("🐶", "🍕", "🚗", "💃")
 
@@ -171,8 +171,8 @@ private fun PhoneMock() {
             .width(170.dp)
             .height(300.dp)
             .clip(RoundedCornerShape(28.dp))
-            .background(Color(0xFF09071C))
-            .border(3.dp, PresentPalette.NightCard, RoundedCornerShape(28.dp))
+            .background(PresentPalette.Canvas)
+            .border(3.dp, PresentPalette.Ink, RoundedCornerShape(28.dp))
             .padding(8.dp)
     ) {
         if (phase < 2) {
@@ -265,7 +265,7 @@ fun DailyTimeStep(
             Text(
                 "Measured ✓ ${formatMinutes(answers.measuredMinutesByApp.values.sum())} a day. We'll use your real numbers.",
                 style = PresentType.Body,
-                color = PresentPalette.Mint,
+                color = PresentPalette.Green,
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center
             )
@@ -308,7 +308,7 @@ fun UsageAccessStep(
                 ).forEach { (number, text) ->
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 6.dp)) {
                         Box(
-                            modifier = Modifier.size(28.dp).clip(CircleShape).background(PresentPalette.Sunrise.copy(alpha = 0.25f)),
+                            modifier = Modifier.size(28.dp).clip(CircleShape).background(PresentPalette.Sand2),
                             contentAlignment = Alignment.Center
                         ) { Text(number, style = PresentType.Label, color = PresentPalette.Sunrise) }
                         Spacer(modifier = Modifier.width(12.dp))
@@ -331,7 +331,7 @@ fun UsageAccessStep(
                     Text(
                         "Measured ✓ ${formatMinutes(answers.measuredMinutesByApp.values.sum())} a day",
                         style = PresentType.Headline,
-                        color = PresentPalette.Mint
+                        color = PresentPalette.Green
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     answers.measuredMinutesByApp.entries.sortedByDescending { it.value }.forEach { (app, minutes) ->
@@ -470,7 +470,7 @@ fun KeepStep(answers: OnboardingAnswers, onChange: (OnboardingAnswers) -> Unit, 
                 Text("🛡️", style = PresentType.Headline)
                 Spacer(modifier = Modifier.width(14.dp))
                 Column {
-                    Text("We never block these", style = PresentType.Title, color = PresentPalette.Mint)
+                    Text("We never block these", style = PresentType.Title, color = PresentPalette.Green)
                     Text(
                         "Reply to friends, look things up, watch the channels you chose. Only the endless feed goes.",
                         style = PresentType.Body,

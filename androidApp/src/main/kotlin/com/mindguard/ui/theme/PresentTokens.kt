@@ -18,38 +18,47 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 object PresentPalette {
-    val NightTop: Color = Color(0xFF0F0C29)
-    val NightBottom: Color = Color(0xFF302B63)
-    val NightCard: Color = Color(0x1FFFFFFF)
-    val OnNight: Color = Color(0xFFF7F5FF)
-    val OnNightMuted: Color = Color(0xB3F7F5FF)
-    val Sunrise: Color = Color(0xFFFF8A3D)
-    val SunriseSoft: Color = Color(0xFFFFE2CC)
-    val Mint: Color = Color(0xFF3DDC97)
-    val MintSoft: Color = Color(0xFFDDF8EC)
-    val Coral: Color = Color(0xFFFF5C7A)
-    val CoralSoft: Color = Color(0xFFFFE0E6)
-    val Cream: Color = Color(0xFFFFF8F1)
-    val Ink: Color = Color(0xFF1B1838)
-    val InkMuted: Color = Color(0xFF6E6A86)
-    val CardLight: Color = Color(0xFFFFFFFF)
-    val nightGradient: Brush = Brush.verticalGradient(listOf(NightTop, NightBottom))
-    val sunriseGradient: Brush = Brush.horizontalGradient(listOf(Sunrise, Color(0xFFFFB463)))
+    val Canvas: Color = Color(0xFFFFFFFF)
+    val Sand: Color = Color(0xFFF3EFEA)
+    val Sand2: Color = Color(0xFFE8E1D8)
+    val Hair: Color = Color(0xFFECECEC)
+    val GhostBorder: Color = Color(0xFFDCDCDC)
+    val Text2: Color = Color(0xFF4F4F4F)
+    val Text3: Color = Color(0xFF6B6B6B)
+    val Red: Color = Color(0xFFE5372B)
+    val Green: Color = Color(0xFF0F9D58)
+    val NightTop: Color = Canvas
+    val NightBottom: Color = Canvas
+    val NightCard: Color = Sand
+    val OnNight: Color = Color(0xFF0E0E0E)
+    val OnNightMuted: Color = Text2
+    val Sunrise: Color = Color(0xFF0E0E0E)
+    val SunriseSoft: Color = Sand
+    val Mint: Color = Green
+    val MintSoft: Color = Color(0xFFE3F4EA)
+    val Coral: Color = Red
+    val CoralSoft: Color = Color(0xFFFCE4E2)
+    val Cream: Color = Canvas
+    val Ink: Color = Color(0xFF0E0E0E)
+    val InkMuted: Color = Text3
+    val CardLight: Color = Sand
+    val nightGradient: Brush = Brush.verticalGradient(listOf(Canvas, Canvas))
+    val sunriseGradient: Brush = Brush.horizontalGradient(listOf(Sunrise, Color(0xFF2A2A2A)))
 }
 
 @OptIn(ExperimentalTextApi::class)
-private fun jakarta(weight: FontWeight): Font = Font(
-    resId = R.font.plus_jakarta_sans,
+private fun interTight(weight: FontWeight): Font = Font(
+    resId = R.font.inter_tight,
     weight = weight,
     variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight))
 )
 
 val PresentDisplayFont: FontFamily = FontFamily(
-    jakarta(FontWeight.Normal),
-    jakarta(FontWeight.Medium),
-    jakarta(FontWeight.SemiBold),
-    jakarta(FontWeight.Bold),
-    jakarta(FontWeight.ExtraBold)
+    interTight(FontWeight.Normal),
+    interTight(FontWeight.Medium),
+    interTight(FontWeight.SemiBold),
+    interTight(FontWeight.Bold),
+    interTight(FontWeight.ExtraBold)
 )
 
 object PresentType {
@@ -57,19 +66,22 @@ object PresentType {
         fontFamily = PresentDisplayFont,
         fontWeight = FontWeight.ExtraBold,
         fontSize = 56.sp,
-        lineHeight = 60.sp
+        lineHeight = 58.sp,
+        letterSpacing = (-2).sp
     )
     val Headline: TextStyle = TextStyle(
         fontFamily = PresentDisplayFont,
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.ExtraBold,
         fontSize = 28.sp,
-        lineHeight = 34.sp
+        lineHeight = 31.sp,
+        letterSpacing = (-0.9).sp
     )
     val Title: TextStyle = TextStyle(
         fontFamily = PresentDisplayFont,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Bold,
         fontSize = 20.sp,
-        lineHeight = 26.sp
+        lineHeight = 24.sp,
+        letterSpacing = (-0.4).sp
     )
     val Body: TextStyle = TextStyle(
         fontFamily = PresentDisplayFont,
@@ -82,12 +94,12 @@ object PresentType {
         fontWeight = FontWeight.Medium,
         fontSize = 13.sp,
         lineHeight = 18.sp,
-        letterSpacing = 0.5.sp
+        letterSpacing = 0.sp
     )
 }
 
 object PresentShapes {
-    val Card: Shape = RoundedCornerShape(24.dp)
+    val Card: Shape = RoundedCornerShape(28.dp)
     val Pill: Shape = RoundedCornerShape(percent = 50)
     val Chip: Shape = RoundedCornerShape(14.dp)
 }

@@ -143,7 +143,7 @@ fun StarField(modifier: Modifier = Modifier, sunriseGlow: Boolean = true, seed: 
             val glowCenter = Offset(size.width * 0.82f, size.height * 1.08f)
             drawCircle(
                 brush = Brush.radialGradient(
-                    colors = listOf(PresentPalette.Sunrise.copy(alpha = 0.42f), Color.Transparent),
+                    colors = listOf(PresentPalette.Sand.copy(alpha = 0.6f), Color.Transparent),
                     center = glowCenter,
                     radius = size.width * 0.75f
                 ),
@@ -154,7 +154,7 @@ fun StarField(modifier: Modifier = Modifier, sunriseGlow: Boolean = true, seed: 
         stars.forEachIndexed { index, star ->
             val phase = if (index % 2 == 0) twinkle else 1f - twinkle
             drawCircle(
-                color = PresentPalette.OnNight,
+                color = PresentPalette.Sand2,
                 radius = star.radius * density,
                 center = Offset(star.x * size.width, star.y * size.height),
                 alpha = star.baseAlpha * (0.45f + 0.55f * phase)

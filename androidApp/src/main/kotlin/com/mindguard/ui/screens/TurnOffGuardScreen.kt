@@ -194,7 +194,7 @@ fun TurnOffGuardScreen(
 @Composable
 private fun QuestCard(quest: SocialQuest, onShuffle: () -> Unit, onStart: () -> Unit) {
     PresentCard {
-        SectionLabel("Your real-world quest", color = PresentPalette.Sunrise)
+        SectionLabel("Your real-world quest", color = PresentPalette.Text2)
         Crossfade(targetState = quest, label = "questSwap") { shown ->
             Column {
                 Row(verticalAlignment = Alignment.CenterVertically) {

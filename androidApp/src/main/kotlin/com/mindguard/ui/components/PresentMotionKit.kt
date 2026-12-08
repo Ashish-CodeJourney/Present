@@ -73,7 +73,7 @@ fun ProgressRing(
     size: Dp = 180.dp,
     strokeWidth: Dp = 14.dp,
     color: Color = PresentPalette.Sunrise,
-    trackColor: Color = PresentPalette.OnNight.copy(alpha = 0.12f),
+    trackColor: Color = PresentPalette.Hair,
     glow: Boolean = true,
     content: @Composable BoxScope.() -> Unit = {}
 ) {

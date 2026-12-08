@@ -74,7 +74,7 @@ fun ReviewScreen(
 
             Staggered(index = 1) {
                 NightSurface {
-                    Text("✨ Gemini understood", style = PresentType.Label, color = PresentPalette.SunriseSoft)
+                    Text("✨ Gemini understood", style = PresentType.Label, color = PresentPalette.Text2)
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(policy.summary, style = PresentType.Title, color = PresentPalette.OnNight)
                     Spacer(modifier = Modifier.height(14.dp))
