@@ -4,7 +4,7 @@
 
 Present is a precision cognitive firewall for your phone and browser. You say what you want in plain words, for example *"Keep my Instagram DMs and YouTube subscriptions, but kill Reels and Shorts after 9 PM"*. Gemini compiles that sentence into a typed policy, you review it, and your phone enforces it on-device. Reels, Shorts, TikTok and Snapchat Spotlight go away; DMs, search and subscriptions stay.
 
-Website: <https://present-web-283760043967.asia-south1.run.app> · Download: [latest release](https://github.com/Ashish-CodeJourney/Present/releases/latest)
+Website: <https://github.com/microcks/microcks-cli/pulls?q=is%3Apr+state%3Aopen+author%3AAshish-CodeJourney> · Download: [latest release](https://github.com/Ashish-CodeJourney/Present/releases/latest)
 
 ---
 
