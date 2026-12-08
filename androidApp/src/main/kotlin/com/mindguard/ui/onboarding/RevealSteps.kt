@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
@@ -91,9 +92,9 @@ fun BuildingStep(onDone: () -> Unit) {
                             .size(28.dp)
                             .scale(tickScale)
                             .clip(CircleShape)
-                            .background(PresentPalette.Mint),
+                            .background(PresentPalette.Green),
                         contentAlignment = Alignment.Center
-                    ) { Text("✓", style = PresentType.Label, color = PresentPalette.Ink) }
+                    ) { Text("✓", style = PresentType.Label, color = Color.White) }
                 }
                 Spacer(modifier = Modifier.width(16.dp))
                 Text(
@@ -169,7 +170,7 @@ fun MirrorStep(
                 target = projection.lifetimeYears,
                 format = { "${oneDecimal(it)} years" },
                 style = PresentType.Display,
-                color = PresentPalette.Sunrise,
+                color = PresentPalette.Red,
                 durationMillis = 1600
             )
             Text("of your waking life", style = PresentType.Title, color = PresentPalette.OnNight)
@@ -235,24 +236,24 @@ fun UpsideStep(projection: Projection, onContinue: () -> Unit) {
         Spacer(modifier = Modifier.height(16.dp))
         StepTitle("Now the good part.", "Even a conservative cut gives you a lot back.")
         Spacer(modifier = Modifier.height(28.dp))
-        Bar(label = "Today", minutes = today, fraction = 1f, brush = Brush.horizontalGradient(listOf(PresentPalette.Coral, PresentPalette.Sunrise)), delayMs = 0)
+        Bar(label = "Today", minutes = today, fraction = 1f, brush = Brush.horizontalGradient(listOf(PresentPalette.Red, PresentPalette.Red)), delayMs = 0)
         Spacer(modifier = Modifier.height(16.dp))
         Bar(
             label = "With Present",
             minutes = withPresent,
             fraction = (1 - RECLAIM_FACTOR).toFloat(),
-            brush = Brush.horizontalGradient(listOf(PresentPalette.Mint, PresentPalette.MintSoft)),
+            brush = Brush.horizontalGradient(listOf(PresentPalette.Green, PresentPalette.Green)),
             delayMs = 500
         )
         Spacer(modifier = Modifier.height(28.dp))
         RevealLine(visible = revealed >= 1) {
             Row(verticalAlignment = Alignment.Bottom) {
-                Text("~", style = PresentType.Display, color = PresentPalette.Mint)
+                Text("~", style = PresentType.Display, color = PresentPalette.Green)
                 CountUpText(
                     target = projection.reclaimedWeeklyHours,
                     format = { "${oneDecimal(it)} h" },
                     style = PresentType.Display,
-                    color = PresentPalette.Mint
+                    color = PresentPalette.Green
                 )
             }
             Text("back every week", style = PresentType.Title, color = PresentPalette.OnNight)
@@ -291,7 +292,7 @@ private fun Bar(label: String, minutes: Int, fraction: Float, brush: Brush, dela
                 .fillMaxWidth()
                 .height(28.dp)
                 .clip(PresentShapes.Pill)
-                .background(PresentPalette.NightCard)
+                .background(PresentPalette.Hair)
         ) {
             Box(
                 modifier = Modifier

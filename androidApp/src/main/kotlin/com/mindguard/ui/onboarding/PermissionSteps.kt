@@ -95,13 +95,13 @@ fun PermissionStep(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(PresentShapes.Card)
-                    .background(PresentPalette.Mint)
+                    .background(PresentPalette.Green)
                     .padding(20.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("✓", style = PresentType.Headline, color = PresentPalette.Ink)
+                Text("✓", style = PresentType.Headline, color = Color.White)
                 Spacer(modifier = Modifier.width(14.dp))
-                Text("Present is on. Nice.", style = PresentType.Title, color = PresentPalette.Ink)
+                Text("Present is on. Nice.", style = PresentType.Title, color = Color.White)
             }
         }
     }
@@ -118,14 +118,14 @@ private fun DisclosureCard() {
     ) {
         Text("🔒 Your privacy", style = PresentType.Title, color = PresentPalette.Ink)
         Spacer(modifier = Modifier.height(12.dp))
-        Text("What Present reads", style = PresentType.Label, color = PresentPalette.InkMuted)
+        Text("What Present reads", style = PresentType.Label, color = PresentPalette.Text2)
         Text(
             "The screen's layout and on-screen labels, only inside Instagram, YouTube, Snapchat and TikTok, so it can recognise and close Reels and Shorts. Everything else on your phone is ignored.",
             style = PresentType.Body,
             color = PresentPalette.Ink
         )
         Spacer(modifier = Modifier.height(12.dp))
-        Text("What it never does", style = PresentType.Label, color = PresentPalette.InkMuted)
+        Text("What it never does", style = PresentType.Label, color = PresentPalette.Text2)
         Text(
             "Store or send what's on your screen. It's checked in memory and forgotten instantly: no screenshots, no recordings. Only the sentence you type to Gemini leaves your phone.",
             style = PresentType.Body,
@@ -142,13 +142,13 @@ private fun GuideRow(number: Int, step: GuideStep, done: Boolean) {
                 modifier = Modifier
                     .size(30.dp)
                     .clip(CircleShape)
-                    .background(if (done) PresentPalette.Mint else PresentPalette.Sunrise.copy(alpha = 0.25f)),
+                    .background(if (done) PresentPalette.Green else PresentPalette.Canvas),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     if (done) "✓" else "$number",
                     style = PresentType.Label,
-                    color = if (done) PresentPalette.Ink else PresentPalette.Sunrise
+                    color = if (done) Color.White else PresentPalette.Ink
                 )
             }
             Spacer(modifier = Modifier.width(14.dp))
@@ -198,11 +198,11 @@ fun DoneStep(
     }) {
         Spacer(modifier = Modifier.height(16.dp))
         Box(modifier = Modifier.fillMaxWidth().height(180.dp), contentAlignment = Alignment.Center) {
-            val tint = if (protected) PresentPalette.Mint else PresentPalette.Sunrise
+            val tint = if (protected) PresentPalette.Green else PresentPalette.Sand2
             Canvas(modifier = Modifier.fillMaxSize()) {
                 drawCircle(
-                    brush = Brush.radialGradient(listOf(tint.copy(alpha = glow), Color.Transparent)),
-                    radius = size.minDimension / 2f
+                    color = tint.copy(alpha = 0.12f + glow * 0.18f),
+                    radius = size.minDimension / 2.4f
                 )
             }
             Text("🛡️", style = PresentType.Display)
@@ -236,11 +236,11 @@ fun DoneStep(
                 .background(PresentPalette.sunriseGradient)
                 .padding(20.dp)
         ) {
-            Text("YOUR FIRST REAL-WORLD QUEST", style = PresentType.Label, color = PresentPalette.Ink.copy(alpha = 0.7f))
+            Text("YOUR FIRST REAL-WORLD QUEST", style = PresentType.Label, color = Color.White.copy(alpha = 0.7f))
             Spacer(modifier = Modifier.height(8.dp))
-            Text("${quest.emoji} ${quest.title}", style = PresentType.Title, color = PresentPalette.Ink)
+            Text("${quest.emoji} ${quest.title}", style = PresentType.Title, color = Color.White)
             Spacer(modifier = Modifier.height(4.dp))
-            Text(quest.detail, style = PresentType.Body, color = PresentPalette.Ink)
+            Text(quest.detail, style = PresentType.Body, color = Color.White)
         }
     }
 }

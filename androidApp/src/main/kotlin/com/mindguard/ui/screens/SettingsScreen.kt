@@ -46,7 +46,7 @@ import com.mindguard.ui.components.Staggered
 import com.mindguard.ui.theme.PresentPalette
 import com.mindguard.ui.theme.PresentType
 
-private val DividerColor = Color(0xFFF3ECE4)
+private val DividerColor = PresentPalette.Hair
 
 @Composable
 fun SettingsScreen(
@@ -175,8 +175,8 @@ fun SettingsScreen(
 @Composable
 private fun presentSwitchColors() = SwitchDefaults.colors(
     checkedThumbColor = Color.White,
-    checkedTrackColor = PresentPalette.Sunrise,
-    checkedBorderColor = PresentPalette.Sunrise,
+    checkedTrackColor = PresentPalette.Green,
+    checkedBorderColor = PresentPalette.Green,
     uncheckedThumbColor = PresentPalette.InkMuted,
     uncheckedTrackColor = PresentPalette.Cream,
     uncheckedBorderColor = PresentPalette.InkMuted.copy(alpha = 0.5f)
@@ -234,7 +234,7 @@ private fun StepButton(symbol: String, onClick: () -> Unit) {
             .clip(CircleShape)
             .background(PresentPalette.SunriseSoft)
     ) {
-        Text(symbol, style = PresentType.Title, color = ChipTone.Sunrise.foreground)
+        Text(symbol, style = PresentType.Title, color = PresentPalette.Ink)
     }
 }
 
@@ -243,7 +243,7 @@ private fun StreakStat(emoji: String, label: String, value: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(emoji, style = PresentType.Headline)
         Spacer(modifier = Modifier.height(4.dp))
-        Text(value, style = PresentType.Title, color = ChipTone.Sunrise.foreground)
+        Text(value, style = PresentType.Title, color = PresentPalette.Ink)
         Text(label, style = PresentType.Label, color = PresentPalette.InkMuted)
     }
 }

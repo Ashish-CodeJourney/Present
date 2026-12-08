@@ -90,10 +90,10 @@ fun PlanStep(
                     focusedTextColor = PresentPalette.OnNight,
                     unfocusedTextColor = PresentPalette.OnNight,
                     disabledTextColor = PresentPalette.OnNightMuted,
-                    focusedContainerColor = PresentPalette.NightCard,
-                    unfocusedContainerColor = PresentPalette.NightCard,
-                    disabledContainerColor = PresentPalette.NightCard,
-                    focusedBorderColor = PresentPalette.Sunrise,
+                    focusedContainerColor = PresentPalette.Sand,
+                    unfocusedContainerColor = PresentPalette.Sand,
+                    disabledContainerColor = PresentPalette.Sand,
+                    focusedBorderColor = PresentPalette.Ink,
                     unfocusedBorderColor = Color.Transparent,
                     disabledBorderColor = Color.Transparent,
                     cursorColor = PresentPalette.Sunrise
@@ -149,7 +149,7 @@ private fun PlanFooter(
 private fun ProblemCard(title: String, message: String) {
     NightCardBox {
         Column {
-            Text(title, style = PresentType.Title, color = PresentPalette.Coral)
+            Text(title, style = PresentType.Title, color = PresentPalette.Red)
             Spacer(modifier = Modifier.height(6.dp))
             Text(message, style = PresentType.Body, color = PresentPalette.OnNightMuted)
             Spacer(modifier = Modifier.height(6.dp))
@@ -185,10 +185,10 @@ private fun CompiledPolicy(policy: PresentPolicy) {
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         rule.allowedSurfaces.forEach { surface ->
-                            PolicyChip("✓ ${allowedSurfaceLabel(surface)}", PresentPalette.Mint, chipIndex++)
+                            PolicyChip("✓ ${allowedSurfaceLabel(surface)}", PresentPalette.Green, chipIndex++)
                         }
                         rule.targetSurfaces.forEach { surface ->
-                            PolicyChip("✕ ${blockedSurfaceLabel(surface)}", PresentPalette.Coral, chipIndex++)
+                            PolicyChip("✕ ${blockedSurfaceLabel(surface)}", PresentPalette.Red, chipIndex++)
                         }
                     }
                 }
@@ -210,7 +210,7 @@ private fun PolicyChip(label: String, color: Color, index: Int) {
     Text(
         label,
         style = PresentType.Label,
-        color = PresentPalette.Ink,
+        color = Color.White,
         modifier = Modifier
             .graphicsLayer {
                 scaleX = pop.value

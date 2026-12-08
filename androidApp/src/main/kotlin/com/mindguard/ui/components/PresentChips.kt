@@ -23,11 +23,11 @@ import com.mindguard.ui.theme.PresentType
 import kotlinx.coroutines.delay
 
 enum class ChipTone(val background: Color, val foreground: Color) {
-    Blocked(PresentPalette.CoralSoft, Color(0xFFB8243F)),
-    Allowed(PresentPalette.MintSoft, Color(0xFF17784F)),
-    Neutral(Color(0xFFECE9E4), PresentPalette.InkMuted),
-    Sunrise(PresentPalette.SunriseSoft, Color(0xFFA64A0F)),
-    Night(PresentPalette.NightCard, PresentPalette.OnNight)
+    Blocked(PresentPalette.Red.copy(alpha = 0.10f), PresentPalette.Red),
+    Allowed(PresentPalette.Green.copy(alpha = 0.10f), PresentPalette.Green),
+    Neutral(PresentPalette.Sand, PresentPalette.Ink),
+    Sunrise(PresentPalette.Ink, PresentPalette.Canvas),
+    Night(PresentPalette.Sand2, PresentPalette.Ink)
 }
 
 @Composable

@@ -55,7 +55,7 @@ import com.mindguard.ui.theme.PresentPalette
 import com.mindguard.ui.theme.PresentShapes
 import com.mindguard.ui.theme.PresentType
 
-private val TrackColor = Color(0xFFF1E9E0)
+private val TrackColor = PresentPalette.Sand2
 
 @Composable
 fun StatsScreen(
@@ -81,10 +81,10 @@ fun StatsScreen(
     val blockRate = if (attempts > 0) blocks.toFloat() / attempts else 0f
 
     val appData = listOf(
-        AppStat("Instagram", "📸", instagramBlocks, Color(0xFFE1306C)),
-        AppStat("YouTube",   "▶️", youtubeBlocks,   Color(0xFFFF0000)),
-        AppStat("TikTok",    "🎵", tiktokBlocks,    Color(0xFF444444)),
-        AppStat("Snapchat",  "👻", snapchatBlocks,  Color(0xFFFFCC00))
+        AppStat("Instagram", "📸", instagramBlocks, PresentPalette.Red),
+        AppStat("YouTube",   "▶️", youtubeBlocks,   PresentPalette.Ink),
+        AppStat("TikTok",    "🎵", tiktokBlocks,    PresentPalette.Text2),
+        AppStat("Snapchat",  "👻", snapchatBlocks,  PresentPalette.Text3)
     )
     val totalAppBlocks = appData.sumOf { it.count }
     val shownBlocks = rememberCountUp(blocks)
@@ -275,7 +275,7 @@ private fun RangeToggle(showToday: Boolean, onChange: (Boolean) -> Unit) {
                 Text(
                     label,
                     style = PresentType.Label,
-                    color = if (selected) PresentPalette.OnNight else PresentPalette.InkMuted
+                    color = if (selected) PresentPalette.Canvas else PresentPalette.InkMuted
                 )
             }
         }
@@ -383,7 +383,7 @@ private fun DetailCard(emoji: String, label: String, value: String, modifier: Mo
 private fun StreakStat(emoji: String, value: String, label: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(emoji, style = PresentType.Headline)
-        Text(value, style = PresentType.Headline, color = ChipTone.Sunrise.foreground)
+        Text(value, style = PresentType.Headline, color = PresentPalette.Green)
         Text(label, style = PresentType.Label, color = PresentPalette.InkMuted)
     }
 }
@@ -414,7 +414,7 @@ private fun InsightCard(state: InsightsUiState, onRequestInsight: () -> Unit) {
             )
             InsightsUiState.Loading -> Column {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    PulseDot(color = PresentPalette.Sunrise)
+                    PulseDot(color = PresentPalette.Green)
                     Spacer(modifier = Modifier.width(8.dp))
                     Text("Gemini is reading your week…", style = PresentType.Label, color = PresentPalette.InkMuted)
                 }

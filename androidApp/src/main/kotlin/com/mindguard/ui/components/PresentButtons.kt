@@ -40,7 +40,7 @@ import com.mindguard.ui.theme.PresentPalette
 import com.mindguard.ui.theme.PresentShapes
 import com.mindguard.ui.theme.PresentType
 
-private val DisabledFill = Color(0xFFEDE6DE)
+private val DisabledFill = PresentPalette.Sand2
 
 @Composable
 private fun PillBase(
@@ -115,7 +115,7 @@ fun SunrisePillButton(
             if (loading) {
                 CircularProgressIndicator(
                     modifier = Modifier.size(18.dp),
-                    color = Color.White,
+                    color = PresentPalette.Canvas,
                     strokeWidth = 2.dp
                 )
                 Spacer(modifier = Modifier.width(12.dp))
@@ -123,7 +123,7 @@ fun SunrisePillButton(
             Text(
                 if (loading) loadingText else text,
                 style = PresentType.Title.copy(fontSize = PresentType.Body.fontSize),
-                color = if (active) Color.White else PresentPalette.InkMuted,
+                color = if (active) PresentPalette.Canvas else PresentPalette.InkMuted,
                 textAlign = TextAlign.Center
             )
         }
@@ -137,7 +137,7 @@ fun SolidPillButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     container: Color = PresentPalette.Ink,
-    contentColor: Color = Color.White,
+    contentColor: Color = PresentPalette.Canvas,
     height: Dp = 52.dp
 ) {
     PillBase(
@@ -171,11 +171,11 @@ fun OutlinePillButton(
         onClick = onClick,
         modifier = modifier,
         enabled = enabled,
-        fill = null,
-        borderColor = tint.copy(alpha = 0.35f),
+        fill = SolidColor(PresentPalette.Canvas),
+        borderColor = if (enabled) PresentPalette.GhostBorder else PresentPalette.Hair,
         height = height
     ) {
-        Text(text, style = PresentType.Body, color = tint, textAlign = TextAlign.Center)
+        Text(text, style = PresentType.Title.copy(fontSize = PresentType.Body.fontSize), color = tint, textAlign = TextAlign.Center)
     }
 }
 
@@ -185,8 +185,8 @@ fun BackPill(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolea
         onClick = onClick,
         modifier = modifier,
         enabled = enabled,
-        fill = SolidColor(PresentPalette.CardLight),
-        borderColor = null,
+        fill = SolidColor(PresentPalette.Canvas),
+        borderColor = PresentPalette.GhostBorder,
         height = 40.dp
     ) {
         Text(

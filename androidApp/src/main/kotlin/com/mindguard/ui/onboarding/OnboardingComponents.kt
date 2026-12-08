@@ -75,39 +75,10 @@ private const val CONFETTI_MS = 1800
 
 @Composable
 fun NightSky(sunrise: Float, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val stars = remember {
-        val random = Random(42)
-        List(46) { Triple(random.nextFloat(), random.nextFloat() * 0.7f, random.nextFloat()) }
-    }
-    val twinkle by rememberInfiniteTransition(label = "twinkle").animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(2400, easing = LinearEasing), RepeatMode.Reverse),
-        label = "twinkle-phase"
-    )
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(PresentPalette.nightGradient)
-            .drawBehind {
-                stars.forEach { (x, y, phase) ->
-                    val alpha = (0.25f + 0.6f * kotlin.math.abs(twinkle - phase)) * (1f - sunrise * 0.7f)
-                    drawCircle(
-                        color = Color.White.copy(alpha = alpha.coerceIn(0f, 1f)),
-                        radius = (1f + phase * 1.6f) * density,
-                        center = Offset(x * size.width, y * size.height)
-                    )
-                }
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(PresentPalette.Sunrise.copy(alpha = 0.55f * sunrise), Color.Transparent),
-                        center = Offset(size.width / 2f, size.height * 1.05f),
-                        radius = size.width * (0.6f + 0.6f * sunrise)
-                    ),
-                    radius = size.width * (0.6f + 0.6f * sunrise),
-                    center = Offset(size.width / 2f, size.height * 1.05f)
-                )
-            }
+            .background(PresentPalette.Canvas)
     ) { content() }
 }
 
@@ -138,7 +109,7 @@ fun ProgressHeader(
                         .fillMaxWidth()
                         .height(6.dp)
                         .clip(PresentShapes.Pill)
-                        .background(PresentPalette.NightCard)
+                        .background(PresentPalette.Hair)
                 ) {
                     Box(
                         modifier = Modifier
@@ -186,7 +157,7 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
             .clickable(interactionSource = interaction, indication = null, enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Text(text, style = PresentType.Title, color = PresentPalette.Ink)
+        Text(text, style = PresentType.Title, color = Color.White)
     }
 }
 
@@ -197,10 +168,12 @@ fun GhostButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
             .fillMaxWidth()
             .height(48.dp)
             .clip(PresentShapes.Pill)
+            .background(PresentPalette.Canvas)
+            .border(1.dp, PresentPalette.Hair, PresentShapes.Pill)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Text(text, style = PresentType.Body, color = PresentPalette.OnNightMuted)
+        Text(text, style = PresentType.Body, color = PresentPalette.Ink)
     }
 }
 
@@ -253,8 +226,7 @@ fun SelectTile(
             .entrance(entrance.value, distance)
             .scale(scale)
             .clip(PresentShapes.Card)
-            .background(if (selected) PresentPalette.Sunrise.copy(alpha = 0.22f) else PresentPalette.NightCard)
-            .border(2.dp, if (selected) PresentPalette.Sunrise else Color.Transparent, PresentShapes.Card)
+            .background(if (selected) PresentPalette.Ink else PresentPalette.Sand)
             .clickable {
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 onClick()
@@ -264,7 +236,7 @@ fun SelectTile(
         Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(emoji, style = PresentType.Headline)
             Spacer(modifier = Modifier.height(8.dp))
-            Text(label, style = PresentType.Title, color = PresentPalette.OnNight, textAlign = TextAlign.Center)
+            Text(label, style = PresentType.Title, color = if (selected) Color.White else PresentPalette.Ink, textAlign = TextAlign.Center)
         }
         CheckBadge(scale = checkScale, modifier = Modifier.align(Alignment.TopEnd))
     }
@@ -278,7 +250,7 @@ private fun CheckBadge(scale: Float, modifier: Modifier = Modifier) {
             .size(24.dp)
             .scale(scale)
             .clip(CircleShape)
-            .background(PresentPalette.Sunrise),
+            .background(Color.White),
         contentAlignment = Alignment.Center
     ) {
         Text("✓", style = PresentType.Label, color = PresentPalette.Ink)
@@ -305,8 +277,7 @@ fun OptionCard(
             .entrance(entrance.value, distance)
             .scale(scale)
             .clip(PresentShapes.Card)
-            .background(if (selected) PresentPalette.Sunrise.copy(alpha = 0.22f) else PresentPalette.NightCard)
-            .border(2.dp, if (selected) PresentPalette.Sunrise else Color.Transparent, PresentShapes.Card)
+            .background(if (selected) PresentPalette.Ink else PresentPalette.Sand)
             .clickable {
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 onClick()
@@ -318,7 +289,7 @@ fun OptionCard(
             Text(emoji, style = PresentType.Headline)
             Spacer(modifier = Modifier.width(16.dp))
         }
-        Text(label, style = PresentType.Title, color = PresentPalette.OnNight, modifier = Modifier.weight(1f))
+        Text(label, style = PresentType.Title, color = if (selected) Color.White else PresentPalette.Ink, modifier = Modifier.weight(1f))
         CheckBadge(scale = checkScale)
     }
 }
@@ -334,7 +305,7 @@ fun KeepChip(label: String, selected: Boolean, index: Int, onClick: () -> Unit) 
             .entrance(entrance.value, distance)
             .scale(scale)
             .clip(PresentShapes.Pill)
-            .background(if (selected) PresentPalette.Mint else PresentPalette.NightCard)
+            .background(if (selected) PresentPalette.Ink else PresentPalette.Sand)
             .clickable {
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 onClick()
@@ -345,7 +316,7 @@ fun KeepChip(label: String, selected: Boolean, index: Int, onClick: () -> Unit) 
         Text(
             text = if (selected) "✓  $label" else "+  $label",
             style = PresentType.Title,
-            color = if (selected) PresentPalette.Ink else PresentPalette.OnNight
+            color = if (selected) Color.White else PresentPalette.Ink
         )
     }
 }
@@ -389,9 +360,9 @@ fun EmojiSlider(minutes: Int, onMinutesChange: (Int) -> Unit) {
             colors = SliderDefaults.colors(
                 thumbColor = PresentPalette.Sunrise,
                 activeTrackColor = PresentPalette.Sunrise,
-                inactiveTrackColor = PresentPalette.NightCard,
-                activeTickColor = PresentPalette.SunriseSoft,
-                inactiveTickColor = PresentPalette.OnNightMuted
+                inactiveTrackColor = PresentPalette.Hair,
+                activeTickColor = PresentPalette.Text3,
+                inactiveTickColor = PresentPalette.Text3
             )
         )
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -462,12 +433,8 @@ fun HoldToCommitButton(text: String, onCommitted: () -> Unit, modifier: Modifier
             val stroke = 8.dp.toPx()
             val inset = stroke / 2f
             val arcSize = Size(size.width - stroke, size.height - stroke)
-            drawCircle(
-                brush = Brush.radialGradient(listOf(PresentPalette.Sunrise.copy(alpha = glow * 0.5f), Color.Transparent)),
-                radius = size.minDimension / 2f
-            )
             drawArc(
-                color = PresentPalette.NightCard,
+                color = PresentPalette.Hair,
                 startAngle = 0f,
                 sweepAngle = 360f,
                 useCenter = false,
@@ -476,7 +443,7 @@ fun HoldToCommitButton(text: String, onCommitted: () -> Unit, modifier: Modifier
                 style = Stroke(stroke)
             )
             drawArc(
-                color = if (committed) PresentPalette.Mint else PresentPalette.Sunrise,
+                color = if (committed) PresentPalette.Green else PresentPalette.Ink,
                 startAngle = -90f,
                 sweepAngle = 360f * progress.value,
                 useCenter = false,
@@ -490,13 +457,13 @@ fun HoldToCommitButton(text: String, onCommitted: () -> Unit, modifier: Modifier
                 .size(184.dp)
                 .scale(1f - 0.06f * progress.value)
                 .clip(CircleShape)
-                .background(if (committed) SolidColor(PresentPalette.Mint) else PresentPalette.sunriseGradient),
+                .background(if (committed) SolidColor(PresentPalette.Green) else PresentPalette.sunriseGradient),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = if (committed) "✓" else text,
                 style = if (committed) PresentType.Display else PresentType.Title,
-                color = PresentPalette.Ink,
+                color = Color.White,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(20.dp)
             )
@@ -517,7 +484,7 @@ private data class ConfettiPiece(
 fun Confetti(play: Boolean, modifier: Modifier = Modifier) {
     val pieces = remember {
         val random = Random(7)
-        val colors = listOf(PresentPalette.Sunrise, PresentPalette.Mint, PresentPalette.Coral, PresentPalette.SunriseSoft, Color.White)
+        val colors = listOf(PresentPalette.Ink, PresentPalette.Green, PresentPalette.Red, PresentPalette.Sand2, PresentPalette.Text3)
         List(90) {
             ConfettiPiece(
                 vx = random.nextFloat() * 2f - 1f,

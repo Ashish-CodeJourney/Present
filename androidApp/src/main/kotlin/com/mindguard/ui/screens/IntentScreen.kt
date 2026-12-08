@@ -46,7 +46,7 @@ private val EXAMPLE_INTENTS = listOf(
     "Study mode: kill every short-video feed from 9 to 6"
 )
 
-private val ExampleBorder = Color(0xFFF3E3D3)
+private val ExampleBorder = PresentPalette.Hair
 
 @Composable
 fun IntentScreen(
@@ -141,7 +141,7 @@ fun IntentScreen(
                     title = "Present can't do that one",
                     body = compileState.reason,
                     containerColor = PresentPalette.SunriseSoft,
-                    titleColor = Color(0xFFA64A0F)
+                    titleColor = PresentPalette.Ink
                 )
             }
             is CompileUiState.Error -> {
@@ -151,7 +151,7 @@ fun IntentScreen(
                     title = "Something went wrong",
                     body = compileState.message,
                     containerColor = PresentPalette.CoralSoft,
-                    titleColor = Color(0xFFB8243F)
+                    titleColor = PresentPalette.Red
                 )
             }
             else -> Unit
@@ -196,7 +196,7 @@ private fun ExampleChip(text: String, selected: Boolean, enabled: Boolean, onCli
 private fun ThinkingCard() {
     PresentCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            PulseDot(color = PresentPalette.Sunrise)
+            PulseDot(color = PresentPalette.Green)
             Spacer(modifier = Modifier.width(8.dp))
             Text("Gemini is reading your intent…", style = PresentType.Label, color = PresentPalette.InkMuted)
         }
